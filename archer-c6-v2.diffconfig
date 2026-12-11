@@ -3,27 +3,29 @@ CONFIG_TARGET_ath79=y
 CONFIG_TARGET_ath79_generic=y
 CONFIG_TARGET_ath79_generic_DEVICE_tplink_archer-c6-v2=y
 
-# Disable PPP
+# Disable PPP (also drops ppp-mod-pppoe and kmod-ppp*)
 # CONFIG_PACKAGE_ppp is not set
 
-# Disable IPv6
-# CONFIG_IPV6 is not set
-# CONFIG_PACKAGE_dnsmasq_full_dhcpv6 is not set
+# No DHCPv6 client/server. IPv6 itself cannot be disabled in 25.12:
+# CONFIG_IPV6 is a hidden "def_bool y", the kernel always has it
 # CONFIG_PACKAGE_odhcp6c is not set
 # CONFIG_PACKAGE_odhcpd-ipv6only is not set
-# CONFIG_PACKAGE_6in4 is not set
-# CONFIG_PACKAGE_6rd is not set
-# CONFIG_PACKAGE_6to4 is not set
-# CONFIG_PACKAGE_ip6tables is not set
-# CONFIG_PACKAGE_kmod-ipv6 is not set
-# CONFIG_PACKAGE_kmod-nf-conntrack6 is not set
-# CONFIG_PACKAGE_kmod-nf-ipt6 is not set
-# CONFIG_PACKAGE_kmod-nf-log6 is not set
-# CONFIG_PACKAGE_kmod-nf-reject6 is not set
+
+# Kernel: no symbol table, saves flash (oops traces lose function names)
+# CONFIG_KERNEL_KALLSYMS is not set
+
+# Compressed swap in RAM
+CONFIG_PACKAGE_zram-swap=y
 
 # Enable LuCI
 CONFIG_PACKAGE_luci-light=y
-#CONFIG_PACKAGE_luci-ssl=y
+# CONFIG_PACKAGE_luci-ssl is not set
 
 # Enable packages from custom feed
 CONFIG_PACKAGE_wan-led-monitor=y
+
+# Shortcut-FE + fast-classifier (Qualcomm fast path, "NAT Boost").
+# Keep fw4 flow_offloading off: kmod-nft-offload stays only because
+# firewall4 depends on it.
+CONFIG_PACKAGE_kmod-shortcut-fe=y
+CONFIG_PACKAGE_kmod-fast-classifier=y

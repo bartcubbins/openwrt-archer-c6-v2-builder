@@ -23,6 +23,8 @@ CONFIG_PACKAGE_luci-light=y
 
 # Enable packages from custom feed
 CONFIG_PACKAGE_wan-led-monitor=y
+# CPU utilization on Status -> Overview
+CONFIG_PACKAGE_luci-mod-status-cpu=y
 
 # Shortcut-FE + fast-classifier (Qualcomm fast path, "NAT Boost").
 # Keep fw4 flow_offloading off: kmod-nft-offload stays only because
